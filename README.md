@@ -154,8 +154,6 @@ Do not commit API keys, credentials, private datasets, temporary files or genera
 
 This repository uses the **MIT License**. See [LICENSE](LICENSE) for the complete terms.
 
-The source was originally published in [dadimanohar/mankas](https://github.com/dadimanohar/mankas) under the MIT License. The original MIT copyright and permission notice is retained in this repository. This repository is a separately maintained copy; see the upstream project for its original history.
-
 ---
 
 **ManKas 1.0.0 — Better data preparation for better machine learning.**
