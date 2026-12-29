@@ -1,0 +1,3 @@
+# AMD, Intel and other graphics cards on Windows. torch-directml needs its own, older PyTorch, which pip
+# picks by itself, so do not install requirements-torch.txt as well. Use Python 3.12 or older.
+torch-directml

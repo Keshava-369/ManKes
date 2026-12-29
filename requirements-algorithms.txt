@@ -1,0 +1,18 @@
+# The libraries behind the algorithms that scikit-learn and statsmodels do not provide.
+# Without one of these, its algorithms show "needs install"; the rest of the app is unaffected.
+# PyTorch is listed on its own in requirements-torch.txt, because the right build depends on the computer.
+xgboost
+lightgbm
+catboost
+prophet
+umap-learn
+mlxtend
+pgmpy==1.1.2
+hmmlearn
+stumpy
+pyod
+gymnasium
+stable-baselines3
+deap
+gensim>=4.4
+vaderSentiment

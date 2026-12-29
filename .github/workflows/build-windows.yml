@@ -1,0 +1,35 @@
+name: Build app
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt pyinstaller pywebview
+      - name: PyTorch for the CPU (Linux would otherwise fetch the much larger CUDA build)
+        if: runner.os == 'Linux'
+        run: pip install -r requirements-torch.txt --index-url https://download.pytorch.org/whl/cpu
+      - if: runner.os != 'Linux'
+        run: pip install -r requirements-torch.txt
+      - run: pip install -r requirements-algorithms.txt
+      - run: python tests/test_engine.py
+      - name: Algorithm tests, with every library installed
+        run: python tests/test_algorithms.py
+        continue-on-error: true          # the report is uploaded either way; read it before releasing
+      - run: python tools/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ManKas-${{ runner.os }}
+          path: |
+            dist/ManKas-*.zip
+            dist/ManKas-*.tar.gz
+            ALGORITHM_TESTS.md
