@@ -157,3 +157,7 @@ This repository uses the **MIT License**. See [LICENSE](LICENSE) for the complet
 ---
 
 **ManKas 1.0.0 — Better data preparation for better machine learning.**
+
+## Contributors :
+
+Keshava : [https://github.com/Keshava-**369**](https://github.com/Keshava-**369**) Manohar : [https://github.com/dadimanohar](https://github.com/dadimanohar)
